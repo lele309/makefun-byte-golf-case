@@ -1,7 +1,8 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-
-for (const name of readdirSync("/input")) {
-  const text = readFileSync("/input/" + name, "utf8");
-  const answer = text.replace(/[a-zA-Z]/g, letter => letter <= "Z" ? letter.toLowerCase() : letter.toUpperCase());
-  writeFileSync("/output/" + name.replace(".in", ".out"), answer);
+const fs = require("fs");
+const name = fs.readdirSync("/input")[0];
+const data = fs.readFileSync("/input/" + name);
+for (const i in data) {
+  const code = data[i] | 32;
+  if (code > 96 && code < 123) data[i] ^= 32;
 }
+fs.writeFileSync("/output/" + name.replace(".in", ".out"), data);
