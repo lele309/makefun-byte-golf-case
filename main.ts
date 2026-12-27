@@ -1,10 +1,6 @@
-const fs = require("node:fs");
-
-const fileName = fs.readdirSync("/input")[0];
-let text = fs.readFileSync("/input/" + fileName, "utf8");
-text = text.replace(/[a-zA-Z]/g, (letter) =>
-  letter === letter.toLowerCase()
-    ? letter.toUpperCase()
-    : letter.toLowerCase(),
-);
-fs.writeFileSync("/output/" + fileName.replace(/\.in$/, ".out"), text);
+let fs=require('fs')
+fs.readdirSync('/input').map(name=>{
+let text=fs.readFileSync('/input/'+name,'utf8')
+let output=text.replace(/[a-zA-Z]/g,letter=>letter<='Z'?letter.toLowerCase():letter.toUpperCase()).replace(/([^\n])$/,'$1\n')
+fs.writeFileSync('/output/'+name.replace('.in','.out'),output)
+})
