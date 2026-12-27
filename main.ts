@@ -1,7 +1,10 @@
-const fs = require("fs");
-const name = fs.readdirSync("/input")[0];
-const data = fs.readFileSync(`/input/${name}`);
-for (const [i, byte] of data.entries()) {
-  if ((byte > 64 && byte < 91) || (byte > 96 && byte < 123)) data[i] = byte ^ 32;
-}
-fs.writeFileSync("/output/" + name.slice(0, -3) + ".out", data);
+const fs = require("node:fs");
+
+const fileName = fs.readdirSync("/input")[0];
+let text = fs.readFileSync("/input/" + fileName, "utf8");
+text = text.replace(/[a-zA-Z]/g, (letter) =>
+  letter === letter.toLowerCase()
+    ? letter.toUpperCase()
+    : letter.toLowerCase(),
+);
+fs.writeFileSync("/output/" + fileName.replace(/\.in$/, ".out"), text);
