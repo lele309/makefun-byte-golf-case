@@ -1,6 +1,7 @@
-let fs=require('fs')
-fs.readdirSync('/input').map(name=>{
-let text=fs.readFileSync('/input/'+name,'utf8')
-let output=text.replace(/[a-zA-Z]/g,letter=>letter<='Z'?letter.toLowerCase():letter.toUpperCase()).replace(/([^\n])$/,'$1\n')
-fs.writeFileSync('/output/'+name.replace('.in','.out'),output)
-})
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+
+for (const name of readdirSync("/input")) {
+  const text = readFileSync("/input/" + name, "utf8");
+  const answer = text.replace(/[a-zA-Z]/g, letter => letter <= "Z" ? letter.toLowerCase() : letter.toUpperCase());
+  writeFileSync("/output/" + name.replace(".in", ".out"), answer);
+}
